@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Top menu item -->
+    <menuitem id="menu_it_asset_root"
+              name="IT Assets"
+              web_icon="asset_it_management,static/description/icon.png"
+              sequence="50"/>
+
+    <!-- Assets menu -->
+    <menuitem id="menu_it_asset_dashboard"
+              name="Dashboard"
+              parent="menu_it_asset_root"
+              action="action_it_asset_dashboard"
+              sequence="5"/>
+
+    <menuitem id="menu_it_asset_main"
+              name="Assets"
+              parent="menu_it_asset_root"
+              sequence="10"/>
+
+    <menuitem id="menu_it_asset_list"
+              name="All Assets"
+              parent="menu_it_asset_main"
+              action="action_it_asset"
+              sequence="10"/>
+
+    <menuitem id="menu_it_asset_assignment_list"
+              name="Assignments"
+              parent="menu_it_asset_main"
+              action="action_it_asset_assignment"
+              sequence="20"/>
+
+    <!-- Maintenance menu -->
+    <menuitem id="menu_it_asset_maintenance"
+              name="Maintenance"
+              parent="menu_it_asset_root"
+              sequence="20"/>
+
+    <menuitem id="menu_it_asset_damage_report"
+              name="Damage Reports"
+              parent="menu_it_asset_maintenance"
+              action="action_it_asset_damage_report"
+              sequence="10"/>
+
+    <!-- Operations menu -->
+    <menuitem id="menu_it_asset_operations"
+              name="Operations"
+              parent="menu_it_asset_root"
+              sequence="30"/>
+
+    <menuitem id="menu_it_asset_audit"
+              name="Audits"
+              parent="menu_it_asset_operations"
+              action="action_it_asset_audit"
+              sequence="10"/>
+
+    <menuitem id="menu_it_asset_disposal"
+              name="Disposals"
+              parent="menu_it_asset_operations"
+              action="action_it_asset_disposal"
+              sequence="20"/>
+
+    <!-- Configuration menu -->
+    <menuitem id="menu_it_asset_config"
+              name="Configuration"
+              parent="menu_it_asset_root"
+              sequence="100"/>
+
+    <menuitem id="menu_it_asset_category_list"
+              name="Asset Categories"
+              parent="menu_it_asset_config"
+              action="action_it_asset_category"
+              sequence="10"/>
+</odoo>
+

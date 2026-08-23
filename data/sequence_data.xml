@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_it_asset" model="ir.sequence">
+            <field name="name">IT Asset Sequence</field>
+            <field name="code">it.asset.sequence</field>
+            <field name="prefix">IT-AST-</field>
+            <field name="padding">4</field>
+        </record>
+
+        <record id="seq_it_asset_assignment" model="ir.sequence">
+            <field name="name">IT Asset Assignment Sequence</field>
+            <field name="code">it.asset.assignment.sequence</field>
+            <field name="prefix">IT-ASN-</field>
+            <field name="padding">4</field>
+        </record>
+
+        <record id="seq_it_asset_damage_report" model="ir.sequence">
+            <field name="name">IT Asset Damage Report Sequence</field>
+            <field name="code">it.asset.damage.report.sequence</field>
+            <field name="prefix">IT-DR-</field>
+            <field name="padding">4</field>
+        </record>
+
+        <record id="seq_it_asset_audit" model="ir.sequence">
+            <field name="name">IT Asset Audit Sequence</field>
+            <field name="code">it.asset.audit.sequence</field>
+            <field name="prefix">IT-AUD-</field>
+            <field name="padding">4</field>
+        </record>
+
+        <record id="seq_it_asset_disposal" model="ir.sequence">
+            <field name="name">IT Asset Disposal Sequence</field>
+            <field name="code">it.asset.disposal.sequence</field>
+            <field name="prefix">IT-DIS-</field>
+            <field name="padding">4</field>
+        </record>
+    </data>
+</odoo>

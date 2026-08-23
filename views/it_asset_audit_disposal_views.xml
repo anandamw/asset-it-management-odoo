@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- AUDIT -->
+    <record id="view_it_asset_audit_tree" model="ir.ui.view">
+        <field name="name">it.asset.audit.tree</field>
+        <field name="model">it.asset.audit</field>
+        <field name="arch" type="xml">
+            <list string="Asset Audits">
+                <field name="name"/>
+                <field name="audit_date"/>
+                <field name="auditor_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_it_asset_audit_form" model="ir.ui.view">
+        <field name="name">it.asset.audit.form</field>
+        <field name="model">it.asset.audit</field>
+        <field name="arch" type="xml">
+            <form string="Asset Audit">
+                <header>
+                    <button name="action_start" string="Start Audit" type="object" invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_done" string="Mark Done" type="object" invisible="state != 'in_progress'" class="oe_highlight"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="audit_date"/>
+                            <field name="auditor_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Audit Lines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="asset_id"/>
+                                    <field name="expected_location"/>
+                                    <field name="expected_employee_id"/>
+                                    <field name="is_found"/>
+                                    <field name="actual_location"/>
+                                    <field name="condition"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_it_asset_audit" model="ir.actions.act_window">
+        <field name="name">Asset Audits</field>
+        <field name="res_model">it.asset.audit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- DISPOSAL -->
+    <record id="view_it_asset_disposal_tree" model="ir.ui.view">
+        <field name="name">it.asset.disposal.tree</field>
+        <field name="model">it.asset.disposal</field>
+        <field name="arch" type="xml">
+            <list string="Asset Disposals">
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_it_asset_disposal_form" model="ir.ui.view">
+        <field name="name">it.asset.disposal.form</field>
+        <field name="model">it.asset.disposal</field>
+        <field name="arch" type="xml">
+            <form string="Asset Disposal">
+                <header>
+                    <button name="action_submit" string="Submit" type="object" invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_approve" string="Approve" type="object" invisible="state != 'submitted'" class="oe_highlight"/>
+                    <button name="action_dispose" string="Dispose Asset" type="object" invisible="state != 'approved'" class="oe_highlight"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="asset_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Reason">
+                            <field name="reason" readonly="state != 'draft'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_it_asset_disposal" model="ir.actions.act_window">
+        <field name="name">Asset Disposals</field>
+        <field name="res_model">it.asset.disposal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
+

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_it_asset_assignment_tree" model="ir.ui.view">
+        <field name="name">it.asset.assignment.tree</field>
+        <field name="model">it.asset.assignment</field>
+        <field name="arch" type="xml">
+            <list string="Asset Assignments">
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="employee_id"/>
+                <field name="assign_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_it_asset_assignment_form" model="ir.ui.view">
+        <field name="name">it.asset.assignment.form</field>
+        <field name="model">it.asset.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Asset Assignment">
+                <header>
+                    <button name="action_assign" string="Assign" type="object" invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_return" string="Return" type="object" invisible="state != 'active'" class="oe_highlight"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="asset_id" readonly="state != 'draft'"/>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="assign_date" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="condition_on_assign" readonly="1" invisible="state == 'draft'"/>
+                            <field name="return_date" readonly="1" invisible="state in ('draft', 'active')" />
+                            <field name="condition_on_return" invisible="state == 'draft'" readonly="state == 'returned'" required="state == 'active'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_it_asset_assignment" model="ir.actions.act_window">
+        <field name="name">Asset Assignments</field>
+        <field name="res_model">it.asset.assignment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
+

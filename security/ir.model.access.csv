@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_it_asset_category_user,it.asset.category.user,model_it_asset_category,,1,1,1,1
+access_it_asset_user,it.asset.user,model_it_asset,,1,1,1,1
+access_it_asset_assignment_user,it.asset.assignment.user,model_it_asset_assignment,,1,1,1,1
+access_it_asset_damage_report_user,it.asset.damage.report.user,model_it_asset_damage_report,,1,1,1,1
+access_it_asset_audit_user,it.asset.audit.user,model_it_asset_audit,,1,1,1,1
+access_it_asset_audit_line_user,it.asset.audit.line.user,model_it_asset_audit_line,,1,1,1,1
+access_it_asset_disposal_user,it.asset.disposal.user,model_it_asset_disposal,,1,1,1,1
